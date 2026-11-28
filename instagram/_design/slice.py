@@ -7,8 +7,6 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS = ROOT / "posts"
-HE_POSTS = ROOT / "posts-he"
-ALTERNATES = ROOT / "alternativas"
 
 PIECES = [
     ("01-marca", 0, 0),
@@ -35,8 +33,6 @@ GRID_CROP_W = 1013
 GRID_CROP_LEFT = (TILE_W - GRID_CROP_W) // 2
 
 POSTS.mkdir(exist_ok=True)
-HE_POSTS.mkdir(exist_ok=True)
-ALTERNATES.mkdir(exist_ok=True)
 
 
 def save_jpg(image: Image.Image, path: Path) -> None:
@@ -100,7 +96,7 @@ if he_poster.size != (TILE_W * 3, TILE_H * 2):
     raise SystemExit(f"El póster hebreo mide {he_poster.size}, se esperaba 3240×2700")
 
 for name, column, row in HE_PIECES:
-    save_jpg(crop_tile(he_poster, column, row), HE_POSTS / f"{name}.jpg")
+    save_jpg(crop_tile(he_poster, column, row), POSTS / f"{name}.jpg")
 
 he_grid = Image.new(
     "RGB",
@@ -108,9 +104,9 @@ he_grid = Image.new(
     "white",
 )
 for name, column, row in HE_PIECES:
-    tile = grid_tile(Image.open(HE_POSTS / f"{name}.jpg").convert("RGB"))
+    tile = grid_tile(Image.open(POSTS / f"{name}.jpg").convert("RGB"))
     he_grid.paste(tile, (column * (GRID_CROP_W + gap), row * (TILE_H + gap)))
-he_grid.save(HE_POSTS / "preview-he.jpg", quality=92, optimize=True, progressive=True)
+he_grid.save(POSTS / "preview-he.jpg", quality=92, optimize=True, progressive=True)
 
 he_poster.resize((1620, 1350), Image.LANCZOS).save(
     ROOT / "_design" / "poster-he-preview.jpg",
@@ -127,7 +123,7 @@ if alternate_render.exists():
         raise SystemExit(
             f"La alternativa mide {alternate.size}, se esperaba 1080×1350"
         )
-    save_jpg(alternate, ALTERNATES / "yoga-tercera-edad.jpg")
+    save_jpg(alternate, POSTS / "07-yoga-tercera-edad.jpg")
 
 he_alternate_render = ROOT / "_design" / ".poster-he-alt-render.png"
 if he_alternate_render.exists():
@@ -136,7 +132,7 @@ if he_alternate_render.exists():
         raise SystemExit(
             f"La alternativa hebrea mide {he_alternate.size}, se esperaba 1080×1350"
         )
-    save_jpg(he_alternate, ALTERNATES / "yoga-tercera-edad-he.jpg")
+    save_jpg(he_alternate, POSTS / "07-yoga-tercera-edad-he.jpg")
 
 print(
     f"{len(PIECES)} piezas ES, {len(HE_PIECES)} piezas HE y alternativas generadas."

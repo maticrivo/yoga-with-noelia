@@ -8,41 +8,59 @@ La grilla de Instagram muestra cada post recortado a **3:4**, así que
 `grid-preview.jpg` simula ese recorte: todo el contenido importante queda dentro
 del área segura. Los archivos de `posts/` son los 4:5 completos que se suben.
 
+Además del mosaico, hay un post independiente sobre las sesiones de
+**Vinculación Corporal · Método Revinculate** en
+`posts/08-sesiones-vinculacion-corporal.jpg` (y su versión `-he`).
+
 ![Vista previa del mosaico](posts/grid-preview.jpg)
 
 ## Qué hay en esta carpeta
 
 ```
 instagram/
-├── posts/                 ← las 6 piezas para subir + vista previa
+├── posts/                 ← todas las piezas y previews, en español y hebreo
 │   ├── 01-marca.jpg
-│   ├── 02-hero.jpg
-│   ├── 03-sobre-mi.jpg
-│   ├── 04-vinyasa-ashtanga.jpg
-│   ├── 05-vinyasa-flow.jpg
-│   ├── 06-vinculacion-corporal.jpg
-│   └── grid-preview.jpg
-├── posts-he/              ← 6 versiones en hebreo para el segundo slide
 │   ├── 01-marca-he.jpg
+│   ├── 02-hero.jpg
 │   ├── 02-hero-he.jpg
+│   ├── 03-sobre-mi.jpg
 │   ├── 03-sobre-mi-he.jpg
+│   ├── 04-vinyasa-ashtanga.jpg
 │   ├── 04-vinyasa-ashtanga-he.jpg
+│   ├── 05-vinyasa-flow.jpg
 │   ├── 05-vinyasa-flow-he.jpg
+│   ├── 06-vinculacion-corporal.jpg
 │   ├── 06-vinculacion-corporal-he.jpg
-│   └── preview-he.jpg
+│   ├── 07-yoga-tercera-edad.jpg
+│   ├── 07-yoga-tercera-edad-he.jpg
+│   ├── 08-sesiones-vinculacion-corporal.jpg
+│   ├── 08-sesiones-vinculacion-corporal-he.jpg
+│   ├── grid-preview.jpg
+│   ├── preview-he.jpg
+│   └── sesiones-preview.jpg
 ├── perfil/                ← 4 opciones de avatar para Instagram
 ├── captions.md            ← textos bilingües para cada post
-├── alternativas/
-│   ├── yoga-tercera-edad.jpg      ← opcional, se suma a la grilla
-│   └── yoga-tercera-edad-he.jpg   ← su versión en hebreo
 ├── source/                ← fotos originales y recortes reales
 ├── _design/               ← HTML editable, logo, preparación de fotos
-└── build.sh               ← vuelve a renderizar todo
+└── build.sh               ← vuelve a renderizar 01–07
 ```
 
 La alternativa de tercera edad tiene las dos versiones: usá
-`alternativas/yoga-tercera-edad.jpg` como portada y
-`alternativas/yoga-tercera-edad-he.jpg` como segundo slide.
+`posts/07-yoga-tercera-edad.jpg` como portada y
+`posts/07-yoga-tercera-edad-he.jpg` como segundo slide.
+
+### Post de sesiones de Vinculación Corporal
+
+Es un post independiente del mosaico 3×2, sobre las sesiones grupales e
+individuales del Método Revinculate (en hebreo, שיטת Body Connection):
+
+- Español: `posts/08-sesiones-vinculacion-corporal.jpg`
+- Hebreo: `posts/08-sesiones-vinculacion-corporal-he.jpg`
+- Vista previa de las dos slides: `posts/sesiones-preview.jpg`
+
+La foto es la real de la clase: `source/real-sesiones.jpg`, tomada de
+`source/IMG_4933.heic` y unificada en blanco y negro cálido. El diseño editable
+está en `_design/post-revinculate.html`.
 
 ### Fotos reales usadas
 
@@ -52,11 +70,13 @@ La alternativa de tercera edad tiene las dos versiones: usá
 - **04 · Ashtanga:** `IMG_3198.jpeg`, la clase nocturna en guerrero II.
 - **05 · Flow:** `IMG_0599.heic`, la clase de interior.
 - **06 · Vinculación Corporal:** `IMG_3199.jpeg`, la postura de niño nocturna.
-- **Alternativa:** `IMG_6762.HEIC`, la clase de tercera edad con pelotas.
+- **07 · Tercera edad:** `IMG_6762.HEIC`, la clase de tercera edad con pelotas.
+- **08 · Sesiones:** `IMG_4933.heic` → `real-sesiones.jpg`, la clase con las
+  piernas en la pared.
 
-Las tres fotos de clases se pasaron a un blanco y negro cálido para unificar
-las luces y que la fila de abajo se lea como una serie. Los recortes finales
-están en `source/real-ashtanga.jpg`, `real-flow.jpg` y `real-somatico.jpg`.
+Las fotos de clases se pasaron a un blanco y negro cálido para unificar las
+luces. Los recortes finales están en `source/real-ashtanga.jpg`, `real-flow.jpg`,
+`real-somatico.jpg` y `real-sesiones.jpg`.
 
 Las piezas están en **1080 × 1350 px (4:5)**, JPG calidad 95, en sRGB. No las
 recortes ni les apliques filtros dentro de Instagram: subí el archivo tal cual.
@@ -99,7 +119,7 @@ Cada publicación puede ser un carrusel de dos imágenes:
 
 1. **Slide 1:** la pieza en español. Es la portada que se ve en la grilla y la que
    arma el mosaico.
-2. **Slide 2:** la misma pieza en `posts-he/`. Se ve al deslizar y no cambia el
+2. **Slide 2:** la misma pieza con el sufijo `-he` en `posts/`. Se ve al deslizar y no cambia el
    mosaico.
 
 Al crear el carrusel, elegí **primero la imagen española y después la hebrea**.
@@ -177,7 +197,7 @@ Instagram permite agregar una descripción a cada foto. Estas son sugerencias:
   del sitio y el del mosaico quedan exactamente iguales.
 - **Avatar:** el loto del header en salvia y crema, con el mismo fondo arena de
   la web.
-- **Hebreo:** las piezas de `posts-he/` usan el mismo diseño en RTL, con Dorian
+- **Hebreo:** las piezas `-he` de `posts/` usan el mismo diseño en RTL, con Dorian
   para los títulos y el mismo tratamiento de fotos. Son slides independientes,
   no un segundo mosaico.
 
@@ -191,10 +211,11 @@ Editá `_design/poster.html` (textos, colores, encuadres) y ejecutá:
 
 Necesitás Google Chrome y Python 3 con Pillow. El script renderiza el póster a
 3240 × 2700, lo corta en las seis piezas 4:5 y actualiza la vista previa. También
-genera `posts-he/` desde `_design/poster-he.html`. Las alternativas se generan
+genera las piezas `-he` en `posts/` desde `_design/poster-he.html`. Las alternativas se generan
 desde `_design/poster-alt-tercera-edad.html` y
 `_design/poster-he-alt-tercera-edad.html`; si cambiás el diseño general,
-actualizá también esos archivos.
+actualizá también esos archivos. El post 08 de sesiones se exporta aparte desde
+`_design/post-revinculate.html` y no forma parte de `build.sh`.
 
 Para rehacer los recortes de las fotos reales:
 

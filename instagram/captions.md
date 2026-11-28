@@ -164,7 +164,7 @@ Escribime para coordinar tu primera clase.
 כתבו לי כדי לתאם שיעור ראשון.
 ```
 
-## Alternativa · Yoga para tercera edad
+## 07 · Yoga para tercera edad
 
 ```text
 Yoga para tercera edad
@@ -184,13 +184,41 @@ Reservá tu lugar desde el link en bio.
 שריינו את מקומכם בקישור בביו.
 ```
 
+## 08 · Sesiones de Vinculación Corporal
+
+```text
+Vinculación Corporal · Método Revinculate
+
+Sesiones grupales e individuales para volver al cuerpo a través del movimiento somático, la respiración y la escucha.
+
+Trabajamos tensiones, límites y patrones para recuperar movilidad, calma y presencia. En grupo compartimos el proceso; en individual vamos a tu ritmo y a tus necesidades.
+
+Soy guía en Vinculación Corporal, graduada del Diplomado en Vinculación Corporal (Body Connection) en el método Revincúlate©.
+
+Reservá tu sesión desde el link en bio.
+
+· · ·
+
+קשר גוף־תנועה · שיטת Body Connection
+
+מפגשים קבוצתיים ופרטיים לחזרה אל הגוף דרך תנועה סומטית, נשימה והקשבה.
+
+עובדים עם מתחים, גבולות ודפוסים כדי להחזיר תנועה, רוגע ונוכחות. בקבוצה חולקים
+את התהליך; באופן אישי מתקדמים בקצב ובצרכים שלכם.
+
+אני מדריכה בקשר גוף־תנועה, בוגרת הדיפלומה בקשר גוף־תנועה (120 שעות, שלבים
+1 ו־2) ומוסמכת בשיטת Body Connection.
+
+שריינו מפגש בקישור בביו.
+```
+
 ## Hashtags
 
 Agregalos al final del caption o en el primer comentario.
 
 ```text
-#yogaconnoelia #yogasomatico #movimientosomatico #vinyasa #ashtanga
-#yogaterceraedad #yogaparaniños #yogaisrael
+#yogaconnoelia #yogasomatico #movimientosomatico #vinculacioncorporal #revinculate
+#vinyasa #ashtanga #yogaterceraedad #yogaparaniños #yogaisrael
 #yogaenespañol #bienestarcorporal #respiraciónconsciente #cuerpoymente
 #יוגה #יוגהסומטית #תנועהסומטית #ויניאסה #אשטנגה #יוגהבישראל #יוגהבספרדית
 ```

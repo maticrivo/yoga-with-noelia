@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Yoga con Noelia — Sesiones de Vinculación Corporal</title>
+    <style>
+      @font-face {
+        font-family: "Dorian";
+        src: url("../../src/public/DorianCLM.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 400;
+      }
+
+      @font-face {
+        font-family: "Alta";
+        src: url("../../src/public/Alta_regular.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 400;
+      }
+
+      :root {
+        --sand-0: #fdfbf7;
+        --sand-1: #f8f3ea;
+        --sand-2: #f0e7d9;
+        --sand-3: #e7dbc8;
+        --sage-5: #76ac87;
+        --sage-7: #578f6b;
+        --sage-8: #497e5d;
+        --clay-6: #da7048;
+        --clay-7: #c15f37;
+        --ink-7: #5c6f66;
+        --ink-8: #4a5b53;
+        --ink-9: #2f4038;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 2160px;
+        height: 1350px;
+        margin: 0;
+        padding: 0;
+        background: var(--sand-1);
+      }
+
+      body {
+        color: var(--ink-9);
+        font-family: "Helvetica Neue", "Arial Hebrew", Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .sheet {
+        display: grid;
+        width: 2160px;
+        height: 1350px;
+        direction: ltr;
+        grid-template-columns: repeat(2, 1080px);
+        grid-template-rows: 1350px;
+      }
+
+      .slide {
+        position: relative;
+        width: 1080px;
+        height: 1350px;
+        overflow: hidden;
+        padding: 72px;
+        direction: ltr;
+        text-align: left;
+        background:
+          radial-gradient(
+            1100px 900px at 100% 0%,
+            rgba(198, 222, 204, 0.28),
+            rgba(198, 222, 204, 0) 62%
+          ),
+          radial-gradient(
+            900px 800px at 0% 100%,
+            rgba(240, 201, 184, 0.28),
+            rgba(240, 201, 184, 0) 64%
+          ),
+          var(--sand-1);
+      }
+
+      .slide.he {
+        direction: rtl;
+        text-align: right;
+      }
+
+      .slide::after {
+        position: absolute;
+        z-index: 40;
+        inset: 0;
+        opacity: 0.055;
+        mix-blend-mode: multiply;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/></svg>");
+        content: "";
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--clay-7);
+        font-family: "Alta", "Helvetica Neue", sans-serif;
+        font-size: 20px;
+        letter-spacing: 0.18em;
+        line-height: 1.2;
+        text-transform: uppercase;
+      }
+
+      .he .eyebrow {
+        font-family: "Helvetica Neue", "Arial Hebrew", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.07em;
+        text-transform: none;
+      }
+
+      .lotus {
+        display: block;
+        width: 36px;
+        height: 36px;
+        flex: none;
+        background: var(--sage-7);
+        -webkit-mask: url("../../src/app/icon.svg") no-repeat center / contain;
+        mask: url("../../src/app/icon.svg") no-repeat center / contain;
+      }
+
+      h1 {
+        max-width: 936px;
+        margin: 28px 0 0;
+        color: var(--ink-9);
+        font-family: "Dorian", Georgia, serif;
+        font-size: 84px;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        line-height: 1.02;
+      }
+
+      .lead {
+        margin: 12px 0 0;
+        color: var(--clay-7);
+        font-family: "Dorian", Georgia, serif;
+        font-size: 38px;
+        line-height: 1.15;
+      }
+
+      .intro {
+        max-width: 920px;
+        margin: 18px 0 0;
+        color: var(--ink-7);
+        font-size: 26px;
+        line-height: 1.5;
+      }
+
+      .photo {
+        position: relative;
+        width: 936px;
+        height: 470px;
+        margin-top: 28px;
+        overflow: hidden;
+        border-radius: 40px;
+        box-shadow: 0 22px 46px rgba(47, 64, 56, 0.13);
+      }
+
+      .photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 45%;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+        margin-top: 26px;
+      }
+
+      .card {
+        padding: 22px 24px 24px;
+        border: 1px solid var(--sand-3);
+        border-radius: 26px;
+        background: rgba(253, 251, 247, 0.92);
+      }
+
+      .card h2 {
+        margin: 0 0 8px;
+        color: var(--ink-9);
+        font-family: "Dorian", Georgia, serif;
+        font-size: 30px;
+        font-weight: 400;
+        line-height: 1.1;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--ink-7);
+        font-size: 22px;
+        line-height: 1.45;
+      }
+
+      .cta {
+        position: absolute;
+        right: 72px;
+        bottom: 78px;
+        left: 72px;
+        padding-top: 20px;
+        border-top: 1px solid var(--sand-3);
+      }
+
+      .cta-main {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--ink-9);
+        font-family: "Dorian", Georgia, serif;
+        font-size: 38px;
+        line-height: 1.1;
+      }
+
+      .cta-main svg {
+        width: 26px;
+        height: 26px;
+        flex: none;
+        color: var(--clay-6);
+      }
+
+      .he .cta-main svg {
+        transform: scaleX(-1);
+      }
+
+      .cta-note {
+        display: block;
+        margin-top: 8px;
+        color: var(--ink-7);
+        font-size: 18px;
+        letter-spacing: 0.03em;
+        line-height: 1.35;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="sheet">
+      <!-- Español -->
+      <section class="slide">
+        <div class="eyebrow">
+          <span class="lotus"></span>
+          Método Revinculate
+        </div>
+        <h1>Vinculación Corporal</h1>
+        <p class="lead">Sesiones grupales e individuales</p>
+        <p class="intro">
+          Un espacio para volver al cuerpo a través del movimiento somático, la
+          respiración y la escucha. Trabajamos tensiones, límites y patrones para
+          recuperar movilidad, calma y presencia.
+        </p>
+
+        <div class="photo">
+          <img src="../source/real-sesiones.jpg" alt="" />
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h2>En grupo</h2>
+            <p>
+              Un encuentro para moverte con otras personas, compartir la práctica
+              y sostener el proceso en comunidad.
+            </p>
+          </div>
+          <div class="card">
+            <h2>Individual</h2>
+            <p>
+              Un acompañamiento personalizado para ir a tu ritmo y trabajar tus
+              necesidades específicas.
+            </p>
+          </div>
+        </div>
+
+        <div class="cta">
+          <div class="cta-main">
+            Reservá tu sesión
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12h15" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+          </div>
+          <span class="cta-note">Presencial y Zoom · Escribime para coordinar</span>
+        </div>
+      </section>
+
+      <!-- Hebreo -->
+      <section class="slide he">
+        <div class="eyebrow">
+          <span class="lotus"></span>
+          שיטת Body Connection
+        </div>
+        <h1>קשר גוף־תנועה</h1>
+        <p class="lead">מפגשים קבוצתיים ופרטיים</p>
+        <p class="intro">
+          מרחב לחזור אל הגוף דרך תנועה סומטית, נשימה והקשבה. עובדים עם מתחים,
+          גבולות ודפוסים כדי להחזיר תנועה, רוגע ונוכחות.
+        </p>
+
+        <div class="photo">
+          <img src="../source/real-sesiones.jpg" alt="" />
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h2>בקבוצה</h2>
+            <p>
+              מפגש לתנועה עם אנשים נוספים, לשיתוף בתרגול ולשמירה על התהליך
+              בקהילה.
+            </p>
+          </div>
+          <div class="card">
+            <h2>אישי</h2>
+            <p>
+              ליווי אישי בקצב שלך, בהתאמה לצרכים שלך.
+            </p>
+          </div>
+        </div>
+
+        <div class="cta">
+          <div class="cta-main">
+            שריינו מפגש
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 12H5" />
+              <path d="m11 6-6 6 6 6" />
+            </svg>
+          </div>
+          <span class="cta-note">פרונטלי ובזום · כתבו לי לתיאום</span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -44,4 +44,4 @@ python3 "_design/slice.py"
 
 rm -f "_design/.poster-render.png" "_design/.poster-alt-render.png" "_design/.poster-he-render.png" "_design/.poster-he-alt-render.png"
 
-echo "Listo. Las piezas están en instagram/posts/, instagram/posts-he/ y instagram/alternativas/."
+echo "Listo. Todas las piezas están en instagram/posts/."
